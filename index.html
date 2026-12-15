@@ -31,6 +31,13 @@ button,input,select,textarea{font:inherit;font-size:16px}button{cursor:pointer}
 .share .sl{font-size:14px;color:inherit;opacity:.85;margin-right:4px}
 .share a,.share button{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;font:inherit;font-size:14px;text-decoration:none;cursor:pointer}
 .share a:hover,.share button:hover{background:#ffffff1f}
+.fbnav{background:#1877F2;color:#fff!important;border-radius:999px;padding-inline:14px!important;margin-left:6px}
+.fbfollow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,500px);gap:32px;align-items:start;margin-top:48px;padding:28px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.fbfollow h3{margin:4px 0 10px}.fbfollow p{color:var(--mute)}
+.fbbtn{background:#1877F2;margin-top:8px}
+.fbframe{min-height:200px;border-radius:8px;overflow:hidden;background:var(--soft)}
+@media(max-width:900px){.fbfollow{grid-template-columns:minmax(0,1fr)}}
+.share .tt{background:#000;border-color:#000;color:#fff}.share .tt:hover{background:#222}
 .share .fb{background:#1877F2;border-color:#1877F2;color:#fff}
 .share .ln{background:#06C755;border-color:#06C755;color:#fff}
 .share .fb:hover,.share .ln:hover{filter:brightness(1.08);background-color:inherit}
@@ -72,7 +79,7 @@ nav a:hover{color:var(--blue);background:var(--soft)}
 </style>
 <header><div class="wrap">
 <a class="brand" href="#top"><span class="hlogo"><img src="logos/tsu.webp" alt="คณะวิทยาศาสตร์และนวัตกรรมดิจิทัล มหาวิทยาลัยทักษิณ" width="132" height="44"></span><span class="sep"></span><span><b>BOI-CSR พื้นที่ภาคใต้</b><small>หน่วยประสานงาน มหาวิทยาลัยทักษิณ</small></span></a>
-<nav aria-label="เมนูหลัก"><div class="dd"><a href="#mech" aria-haspopup="true">กลไกการบ่มเพาะ<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div class="ddm"><a href="#mech">กลไกและเส้นทางการบ่มเพาะ</a><a href="#impact">แผนที่ผลกระทบ</a><a href="#base">ผลกระทบเศรษฐกิจฐานราก</a></div></div><a href="#groups">วิสาหกิจชุมชน</a><a href="#dash">ข้อมูลสรุป</a><a href="#match">ความร่วมมือ</a><a href="#ask">แชตบอต</a></nav>
+<nav aria-label="เมนูหลัก"><div class="dd"><a href="#mech" aria-haspopup="true">กลไกการบ่มเพาะ<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div class="ddm"><a href="#mech">กลไกและเส้นทางการบ่มเพาะ</a><a href="#impact">แผนที่ผลกระทบ</a><a href="#base">ผลกระทบเศรษฐกิจฐานราก</a></div></div><a href="#groups">วิสาหกิจชุมชน</a><a href="#dash">ข้อมูลสรุป</a><a href="#match">ความร่วมมือ</a><a href="#ask">แชตบอต</a><a class="fbnav" href="https://www.facebook.com/profile.php?id=61579793454677" target="_blank" rel="noopener" aria-label="เพจ Facebook TSU Social Enterprise Incubation Center">เพจ Facebook</a></nav>
 </div></header>
 <script>document.querySelectorAll('.ddm a').forEach(a=>a.addEventListener('click',()=>a.blur()))</script>
 
@@ -418,6 +425,12 @@ form input,form select,form textarea{min-height:46px;border:1px solid var(--line
 </div>
 <form id="f" class="panel" novalidate><div id="fBody"><p class="note">กำลังโหลดแบบฟอร์ม…</p></div><p class="note" style="margin:0">ข้อมูลที่ส่งเข้าถึงได้เฉพาะหน่วยประสานงาน และใช้เพื่อการติดต่อกลับเรื่องความร่วมมือเท่านั้น</p></form>
 </div>
+<div class="fbfollow">
+<div><p class="kicker">ติดตามความเคลื่อนไหว</p><h3>เพจ TSU Social Enterprise Incubation Center</h3>
+<p>ข่าวกิจกรรม การลงพื้นที่ และความคืบหน้าของวิสาหกิจชุมชนในโครงการ เผยแพร่ผ่านเพจ Facebook ของศูนย์บ่มเพาะผู้ประกอบการทางสังคมเพื่อการสร้างเสริมสุขภาวะ</p>
+<a class="btn fbbtn" href="https://www.facebook.com/profile.php?id=61579793454677" target="_blank" rel="noopener">ติดตามเพจบน Facebook</a></div>
+<div class="fbframe"><iframe title="โพสต์ล่าสุดจากเพจ TSU Social Enterprise Incubation Center" src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2Fprofile.php%3Fid%3D61579793454677&amp;tabs=timeline&amp;width=500&amp;height=560&amp;small_header=false&amp;adapt_container_width=true&amp;hide_cover=false&amp;show_facepile=true" width="500" height="560" loading="lazy" style="border:none;overflow:hidden;max-width:100%" scrolling="no" allow="clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe></div>
+</div>
 </div></section>
 
 <style>
@@ -458,7 +471,7 @@ footer .copy{color:#c9ddf0}
 @media(max-width:800px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
 <footer><div class="wrap">
-<div><b>หน่วยประสานงาน BOI-CSR พื้นที่ภาคใต้</b><p><span lang="en">TSU Social Enterprise Incubation Center</span><br>ศูนย์บ่มเพาะผู้ประกอบการทางสังคมเพื่อการสร้างเสริมสุขภาวะ<br>คณะวิทยาศาสตร์และนวัตกรรมดิจิทัล มหาวิทยาลัยทักษิณ (วิทยาเขตพัทลุง ต.บ้านพร้าว อ.ป่าพะยอม จ.พัทลุง)</p><p>โทรศัพท์ <a href="tel:+6674609600,2519">074-609600 ต่อ 2519</a><br>อีเมล <a href="mailto:boicsr.tsu@gmail.com">boicsr.tsu@gmail.com</a></p></div>
+<div><b>หน่วยประสานงาน BOI-CSR พื้นที่ภาคใต้</b><p><span lang="en">TSU Social Enterprise Incubation Center</span><br>ศูนย์บ่มเพาะผู้ประกอบการทางสังคมเพื่อการสร้างเสริมสุขภาวะ<br>คณะวิทยาศาสตร์และนวัตกรรมดิจิทัล มหาวิทยาลัยทักษิณ (วิทยาเขตพัทลุง ต.บ้านพร้าว อ.ป่าพะยอม จ.พัทลุง)</p><p>โทรศัพท์ <a href="tel:+6674609600,2519">074-609600 ต่อ 2519</a><br>อีเมล <a href="mailto:boicsr.tsu@gmail.com">boicsr.tsu@gmail.com</a><br>Facebook <a href="https://www.facebook.com/profile.php?id=61579793454677" target="_blank" rel="noopener">TSU Social Enterprise Incubation Center</a></p></div>
 <div><b>ภาคีความร่วมมือ</b><div class="flogos"><div class="plogo"><img src="logos/tsu.webp" alt="คณะวิทยาศาสตร์และนวัตกรรมดิจิทัล มหาวิทยาลัยทักษิณ" width="117" height="40"></div><div class="plogo"><img src="logos/smedi.webp" alt="สถาบันพัฒนาธุรกิจชุมชน (SMEDI)" width="76" height="40"></div><div class="plogo sq"><img src="logos/sif.webp" alt="มูลนิธินวัตกรรมทางสังคม" width="52" height="52"></div></div><p style="margin-top:8px">สถาบันพัฒนาธุรกิจชุมชน (SMEDI) · มูลนิธินวัตกรรมทางสังคม</p></div>
 <div><b>แหล่งข้อมูล</b><p>สรุปงบประมาณโครงการ ณ 16 ก.ค. 2569<br>ข้อเสนอโครงการฉบับสมบูรณ์ 6 กลุ่ม (19 พ.ย. 2569)<br>ข้อเสนอโครงการของวิสาหกิจชุมชน</p></div>
 <div class="share" id="fShare"></div>
@@ -480,7 +493,7 @@ const mb=n=>(n/1e6).toLocaleString('th-TH',{minimumFractionDigits:2,maximumFract
 const OK='ผ่านการกลั่นกรองเบื้องต้น';
 const isOk=g=>g.status===OK;
 const SITE='https://nicha-tsu.github.io/boi-csr-south/';
-const shareBar=(url,title,label)=>{const u=encodeURIComponent(url);return `<span class="sl">${label}</span><a class="fb" href="https://www.facebook.com/sharer/sharer.php?u=${u}" target="_blank" rel="noopener" aria-label="แชร์ไปยัง Facebook">Facebook</a><a class="ln" href="https://social-plugins.line.me/lineit/share?url=${u}" target="_blank" rel="noopener" aria-label="แชร์ไปยัง LINE">LINE</a><button type="button" data-copy="${url}">คัดลอกลิงก์</button>${navigator.share?`<button type="button" data-native="${url}" data-t="${esc(title)}">แชร์ช่องทางอื่น</button>`:''}`};
+const shareBar=(url,title,label)=>{const u=encodeURIComponent(url);return `<span class="sl">${label}</span><a class="fb" href="https://www.facebook.com/sharer/sharer.php?u=${u}" target="_blank" rel="noopener" aria-label="แชร์ไปยัง Facebook">Facebook</a><a class="ln" href="https://social-plugins.line.me/lineit/share?url=${u}" target="_blank" rel="noopener" aria-label="แชร์ไปยัง LINE">LINE</a><button type="button" class="tt" data-tiktok="${url}" data-t="${esc(title)}" aria-label="แชร์ไปยัง TikTok">TikTok</button><button type="button" data-copy="${url}">คัดลอกลิงก์</button>${navigator.share?`<button type="button" data-native="${url}" data-t="${esc(title)}">แชร์ช่องทางอื่น</button>`:''}`};
 const total=G.reduce((s,g)=>s+g.budget,0);
 const provs=[...new Set(G.map(g=>g.prov))];
 const nMach=G.reduce((s,g)=>s+g.machines.length,0);
@@ -606,6 +619,7 @@ dlg.addEventListener('close',()=>{if(/^#g\d+$/.test(location.hash))history.repla
 {const m=location.hash.match(/^#g(\d+)$/);if(m)setTimeout(()=>openG(+m[1]),300)}
 document.getElementById('fShare').innerHTML=shareBar(SITE,'หน่วยประสานงาน BOI-CSR พื้นที่ภาคใต้ วิสาหกิจชุมชน '+G.length+' กลุ่ม','แชร์เว็บไซต์นี้');
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='คัดลอกแล้ว'}catch{prompt('คัดลอกลิงก์นี้',b.dataset.copy)}setTimeout(()=>b.textContent='คัดลอกลิงก์',1800)});
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-tiktok]');if(!b)return;const u=b.dataset.tiktok;if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title:b.dataset.t,text:b.dataset.t,url:u});return}catch{}}try{await navigator.clipboard.writeText(u)}catch{}b.textContent='คัดลอกลิงก์แล้ว วางใน TikTok ได้';setTimeout(()=>b.textContent='TikTok',3500);window.open('https://www.tiktok.com/','_blank','noopener')});
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-native]');if(!b)return;try{await navigator.share({title:b.dataset.t,url:b.dataset.native})}catch{}});
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 
