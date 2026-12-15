@@ -115,8 +115,20 @@ nav a:hover{color:var(--blue);background:var(--soft)}
 .collage img{width:100%;height:100%;object-fit:cover;display:block}
 .collage figcaption{position:absolute;left:10px;bottom:10px;background:#0a3a63d9;color:#fff;font-size:13px;padding:3px 10px;border-radius:999px}
 @media(max-width:900px){.collage{height:420px}}
+.collage figure a{display:block;width:100%;height:100%;color:inherit}
+.collage figure{transition:opacity .35s ease}.collage.fade figure{opacity:0}
+.collage figure a:focus-visible{outline:3px solid var(--orange,#F68920);outline-offset:-3px}
+.hnav{display:flex;align-items:center;gap:6px;margin-top:10px}
+.heroslide{min-width:0}
+.hnav .hl{font-size:13px;color:#cfe0f0;margin-right:auto}
+.hnav button{min-width:44px;height:44px;border-radius:999px;border:1px solid #ffffff40;background:#ffffff14;color:#fff;font-size:18px;cursor:pointer}
+.hdots{display:flex}.hdots button{min-width:28px;width:28px;border:0;background:none;padding:0;display:grid;place-items:center}
+.hdots button i{width:9px;height:9px;border-radius:50%;background:#ffffff59;display:block}
+.hdots button[aria-current="true"] i{background:#F68920;width:22px;border-radius:5px}
+.hnav .hl{white-space:nowrap}@media(max-width:480px){.hdots button{min-width:20px;width:20px}.hdots button[aria-current="true"]{width:30px}}
 </style>
-<div class="collage" aria-label="ภาพไฮไลต์โครงการวิสาหกิจชุมชน"><figure><img src="photos/g10-1.webp" alt="เม็ดสาคูจากต้นสาคูแท้ 100% และผ้าย้อมจากน้ำแป้งสาคู" style="object-position:82% 50%"><figcaption>สาคูต้นคนังน้อย · พัทลุง</figcaption></figure><figure><img src="photos/g16-3.webp" alt="ผลิตภัณฑ์เสริมอาหาร CoCool-mine จากขมิ้นชัน แบรนด์ LCH" style="object-position:50% 58%"><figcaption>ผลิตภัณฑ์จากขมิ้นชัน · ทุ่งสง</figcaption></figure><figure><img src="photos/hero-curry.webp" alt="เครื่องแกงเผ็ด วิสาหกิจชุมชนกลุ่มพริกแกงบ้านตีน"><figcaption>พริกแกงบ้านตีน · สงขลา</figcaption></figure></div>
+<div class="heroslide"><div class="collage" id="hero" aria-live="polite" aria-label="ภาพไฮไลต์โครงการวิสาหกิจชุมชน"><figure><img src="photos/g10-1.webp" alt="เม็ดสาคูจากต้นสาคูแท้ 100% และผ้าย้อมจากน้ำแป้งสาคู" style="object-position:82% 50%"><figcaption>สาคูต้นคนังน้อย · พัทลุง</figcaption></figure><figure><img src="photos/g16-3.webp" alt="ผลิตภัณฑ์เสริมอาหาร CoCool-mine จากขมิ้นชัน แบรนด์ LCH" style="object-position:50% 58%"><figcaption>ผลิตภัณฑ์จากขมิ้นชัน · ทุ่งสง</figcaption></figure><figure><img src="photos/hero-curry.webp" alt="เครื่องแกงเผ็ด วิสาหกิจชุมชนกลุ่มพริกแกงบ้านตีน"><figcaption>พริกแกงบ้านตีน · สงขลา</figcaption></figure></div>
+<div class="hnav" id="heroNav"></div></div>
 </div></section>
 
 
@@ -617,6 +629,32 @@ dlg.showModal()}
 document.getElementById('dX').addEventListener('click',()=>dlg.close());
 dlg.addEventListener('close',()=>{if(/^#g\d+$/.test(location.hash))history.replaceState(null,'',location.pathname+location.search)});
 {const m=location.hash.match(/^#g(\d+)$/);if(m)setTimeout(()=>openG(+m[1]),300)}
+/* Hero: weekly featured projects, shown as a 3-photo slideshow */
+{const POOL=[[10,'photos/g10-1.webp','82% 50%'],[16,'photos/g16-3.webp','50% 58%'],[5,'photos/g05-2.webp','50% 50%'],
+[14,'photos/g14-2.webp','45% 40%'],[1,'photos/g01-14.webp','40% 50%'],[3,'photos/g03-2.webp','50% 58%'],
+[15,'photos/g15-41.webp','50% 50%'],[12,'photos/g12-4.webp','50% 50%'],[11,'photos/g11-2.webp','50% 30%'],
+[4,'photos/g04-2.webp','50% 50%'],[9,'photos/g09-1.webp','50% 50%'],[7,'photos/g07-1.webp','50% 50%'],
+[6,'photos/g06-1.webp','50% 45%'],[13,'photos/g13-1.webp','50% 50%']];
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;const N=POOL.length,PAGES=Math.ceil(N/3),WEEK=6048e5,EPOCH=Date.UTC(2026,11,13,17);/* Mon 14 Dec 2026 00:00 Bangkok */
+const wk=Math.floor((Date.now()-EPOCH)/WEEK),base=((wk*3)%N+N)%N;
+const hero=document.getElementById('hero'),nav=document.getElementById('heroNav');let page=0,timer=null,hold=false;
+const trio=k=>[0,1,2].map(j=>POOL[(base+3*k+j)%N]);
+const alt=src=>{for(const g of G)for(const p of g.photos)if(p.src===src)return p.alt;return ''};
+const fig=([n,src,pos])=>{const g=G.find(x=>x.n===n);return `<figure><a href="#g${n}" data-hero="${n}" aria-label="${esc(g.short)} ดูรายละเอียดกลุ่ม"><img src="${src}" alt="${esc(alt(src))}" style="object-position:${pos}"><figcaption>${esc(g.short)} · ${esc(g.prov)}</figcaption></a></figure>`};
+const dots=()=>nav.querySelectorAll('.hdots button').forEach((b,i)=>b.setAttribute('aria-current',i===page));
+const show=(k,anim=true)=>{page=(k+PAGES)%PAGES;const put=()=>{hero.innerHTML=trio(page).map(fig).join('');hero.classList.remove('fade')};
+ if(anim&&!calm){hero.classList.add('fade');setTimeout(put,350)}else put();dots();
+ trio((page+1)%PAGES).forEach(([,src])=>{const im=new Image();im.src=src})};
+nav.innerHTML=`<span class="hl">แนะนำประจำสัปดาห์ <b id="hPg">1</b>/${PAGES}</span><button type="button" id="hPrev" aria-label="ชุดภาพก่อนหน้า">‹</button><span class="hdots">${Array.from({length:PAGES},(_,i)=>`<button type="button" aria-label="ชุดภาพที่ ${i+1}"><i></i></button>`).join('')}</span><button type="button" id="hNext" aria-label="ชุดภาพถัดไป">›</button>`;
+const go=k=>{show(k);document.getElementById('hPg').textContent=page+1;restart()};
+const restart=()=>{clearInterval(timer);if(!calm)timer=setInterval(()=>{if(!hold&&!document.hidden)go(page+1)},7000)};
+document.getElementById('hPrev').onclick=()=>go(page-1);document.getElementById('hNext').onclick=()=>go(page+1);
+nav.querySelectorAll('.hdots button').forEach((b,i)=>b.onclick=()=>go(i));
+for(const el of [hero,nav]){el.addEventListener('mouseenter',()=>hold=true);el.addEventListener('mouseleave',()=>hold=false);el.addEventListener('focusin',()=>hold=true);el.addEventListener('focusout',()=>hold=false)}
+let sx=null;hero.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});hero.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)go(page+(dx<0?1:-1));sx=null});
+hero.addEventListener('click',e=>{const a=e.target.closest('[data-hero]');if(!a)return;e.preventDefault();openG(+a.dataset.hero)});
+show(0,false);restart()}
+
 document.getElementById('fShare').innerHTML=shareBar(SITE,'หน่วยประสานงาน BOI-CSR พื้นที่ภาคใต้ วิสาหกิจชุมชน '+G.length+' กลุ่ม','แชร์เว็บไซต์นี้');
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='คัดลอกแล้ว'}catch{prompt('คัดลอกลิงก์นี้',b.dataset.copy)}setTimeout(()=>b.textContent='คัดลอกลิงก์',1800)});
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-tiktok]');if(!b)return;const u=b.dataset.tiktok;if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title:b.dataset.t,text:b.dataset.t,url:u});return}catch{}}try{await navigator.clipboard.writeText(u)}catch{}b.textContent='คัดลอกลิงก์แล้ว วางใน TikTok ได้';setTimeout(()=>b.textContent='TikTok',3500);window.open('https://www.tiktok.com/','_blank','noopener')});
