@@ -116,7 +116,7 @@ nav a:hover{color:var(--blue);background:var(--soft)}
 .collage figcaption{position:absolute;left:10px;bottom:10px;background:#0a3a63d9;color:#fff;font-size:13px;padding:3px 10px;border-radius:999px}
 @media(max-width:900px){.collage{height:420px}}
 .collage figure a{display:block;width:100%;height:100%;color:inherit}
-.collage figure{transition:opacity .35s ease}.collage.fade figure{opacity:0}
+.collage figure{transition:opacity .4s ease}.collage.fade figure,.collage figure.out{opacity:0}
 .collage figure a:focus-visible{outline:3px solid var(--orange,#F68920);outline-offset:-3px}
 .hnav{display:flex;align-items:center;gap:6px;margin-top:10px}
 .heroslide{min-width:0}
@@ -125,7 +125,7 @@ nav a:hover{color:var(--blue);background:var(--soft)}
 .hdots{display:flex}.hdots button{min-width:28px;width:28px;border:0;background:none;padding:0;display:grid;place-items:center}
 .hdots button i{width:9px;height:9px;border-radius:50%;background:#ffffff59;display:block}
 .hdots button[aria-current="true"] i{background:#F68920;width:22px;border-radius:5px}
-.hnav .hl{white-space:nowrap}@media(max-width:480px){.hdots button{min-width:20px;width:20px}.hdots button[aria-current="true"]{width:30px}}
+.hnav .hl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}@media(max-width:480px){.hpre{display:none}.hdots button{min-width:20px;width:20px}.hdots button[aria-current="true"]{width:30px}}
 </style>
 <div class="heroslide"><div class="collage" id="hero" aria-live="polite" aria-label="ภาพไฮไลต์โครงการวิสาหกิจชุมชน"><figure><img src="photos/g10-1.webp" alt="เม็ดสาคูจากต้นสาคูแท้ 100% และผ้าย้อมจากน้ำแป้งสาคู" style="object-position:82% 50%"><figcaption>สาคูต้นคนังน้อย · พัทลุง</figcaption></figure><figure><img src="photos/g16-3.webp" alt="ผลิตภัณฑ์เสริมอาหาร CoCool-mine จากขมิ้นชัน แบรนด์ LCH" style="object-position:50% 58%"><figcaption>ผลิตภัณฑ์จากขมิ้นชัน · ทุ่งสง</figcaption></figure><figure><img src="photos/hero-curry.webp" alt="เครื่องแกงเผ็ด วิสาหกิจชุมชนกลุ่มพริกแกงบ้านตีน"><figcaption>พริกแกงบ้านตีน · สงขลา</figcaption></figure></div>
 <div class="hnav" id="heroNav"></div></div>
@@ -629,25 +629,37 @@ dlg.showModal()}
 document.getElementById('dX').addEventListener('click',()=>dlg.close());
 dlg.addEventListener('close',()=>{if(/^#g\d+$/.test(location.hash))history.replaceState(null,'',location.pathname+location.search)});
 {const m=location.hash.match(/^#g(\d+)$/);if(m)setTimeout(()=>openG(+m[1]),300)}
-/* Hero: weekly featured projects, shown as a 3-photo slideshow */
-{const POOL=[[10,'photos/g10-1.webp','82% 50%'],[16,'photos/g16-3.webp','50% 58%'],[5,'photos/g05-2.webp','50% 50%'],
-[14,'photos/g14-2.webp','45% 40%'],[1,'photos/g01-14.webp','40% 50%'],[3,'photos/g03-2.webp','50% 58%'],
-[15,'photos/g15-41.webp','50% 50%'],[12,'photos/g12-4.webp','50% 50%'],[11,'photos/g11-2.webp','50% 30%'],
-[4,'photos/g04-2.webp','50% 50%'],[9,'photos/g09-1.webp','50% 50%'],[7,'photos/g07-1.webp','50% 50%'],
-[6,'photos/g06-1.webp','50% 45%'],[13,'photos/g13-1.webp','50% 50%']];
-const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;const N=POOL.length,PAGES=Math.ceil(N/3),WEEK=6048e5,EPOCH=Date.UTC(2026,11,13,17);/* Mon 14 Dec 2026 00:00 Bangkok */
-const wk=Math.floor((Date.now()-EPOCH)/WEEK),base=((wk*3)%N+N)%N;
-const hero=document.getElementById('hero'),nav=document.getElementById('heroNav');let page=0,timer=null,hold=false;
-const trio=k=>[0,1,2].map(j=>POOL[(base+3*k+j)%N]);
-const alt=src=>{for(const g of G)for(const p of g.photos)if(p.src===src)return p.alt;return ''};
-const fig=([n,src,pos])=>{const g=G.find(x=>x.n===n);return `<figure><a href="#g${n}" data-hero="${n}" aria-label="${esc(g.short)} ดูรายละเอียดกลุ่ม"><img src="${src}" alt="${esc(alt(src))}" style="object-position:${pos}"><figcaption>${esc(g.short)} · ${esc(g.prov)}</figcaption></a></figure>`};
-const dots=()=>nav.querySelectorAll('.hdots button').forEach((b,i)=>b.setAttribute('aria-current',i===page));
-const show=(k,anim=true)=>{page=(k+PAGES)%PAGES;const put=()=>{hero.innerHTML=trio(page).map(fig).join('');hero.classList.remove('fade')};
- if(anim&&!calm){hero.classList.add('fade');setTimeout(put,350)}else put();dots();
- trio((page+1)%PAGES).forEach(([,src])=>{const im=new Image();im.src=src})};
-nav.innerHTML=`<span class="hl">แนะนำประจำสัปดาห์ <b id="hPg">1</b>/${PAGES}</span><button type="button" id="hPrev" aria-label="ชุดภาพก่อนหน้า">‹</button><span class="hdots">${Array.from({length:PAGES},(_,i)=>`<button type="button" aria-label="ชุดภาพที่ ${i+1}"><i></i></button>`).join('')}</span><button type="button" id="hNext" aria-label="ชุดภาพถัดไป">›</button>`;
-const go=k=>{show(k);document.getElementById('hPg').textContent=page+1;restart()};
-const restart=()=>{clearInterval(timer);if(!calm)timer=setInterval(()=>{if(!hold&&!document.hidden)go(page+1)},420000)};
+/* Hero: weekly theme of similar products; 3 slots, each cycles its groups' photos */
+{const THEMES=[
+ {t:'ข้าว แป้ง และผ้าย้อมธรรมชาติ',s:[[10],[9],[11]]},
+ {t:'กาแฟและโกโก้',s:[[15],[14],[4]]},
+ {t:'เห็ด ผัก และสมุนไพร',s:[[1],[16,13],[3,7]]},
+ {t:'อาหารแปรรูปและผลไม้',s:[[5],[6],[12]]}];
+const FIRST={10:['photos/g10-1.webp','82% 50%'],16:['photos/g16-3.webp','50% 58%'],5:['photos/g05-2.webp','50% 50%'],14:['photos/g14-2.webp','45% 40%'],1:['photos/g01-14.webp','40% 50%'],3:['photos/g03-2.webp','50% 58%'],15:['photos/g15-41.webp','50% 50%'],12:['photos/g12-4.webp','50% 50%'],11:['photos/g11-2.webp','50% 30%'],4:['photos/g04-2.webp','50% 50%'],9:['photos/g09-1.webp','50% 50%'],7:['photos/g07-1.webp','50% 50%'],6:['photos/g06-1.webp','50% 45%'],13:['photos/g13-1.webp','50% 50%']};
+const SKIP=new Set(['photos/g05-3.webp','photos/g05-5.webp']);/* old promo prices */
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,PAGES=THEMES.length,WEEK=6048e5,EPOCH=Date.UTC(2026,11,13,17);/* Mon 14 Dec 2026 00:00 Bangkok */
+const base=((Math.floor((Date.now()-EPOCH)/WEEK))%PAGES+PAGES)%PAGES;
+const hero=document.getElementById('hero'),nav=document.getElementById('heroNav');let page=0,setT=null,picT=[],hold=false,lists=[],pos=[];
+const shots=n=>{const g=G.find(x=>x.n===n);if(!g)return[];const f=FIRST[n];const L=g.photos.filter(p=>!SKIP.has(p.src)).map(p=>({n,src:p.src,alt:p.alt,op:'50% 50%'}));
+ if(f){const i=L.findIndex(x=>x.src===f[0]);if(i>-1){const[x]=L.splice(i,1);x.op=f[1];L.unshift(x)}}return L};
+const mix=ns=>{const Ls=ns.map(shots),out=[];for(let i=0;Ls.some(l=>i<l.length);i++)Ls.forEach(l=>{if(l[i])out.push(l[i])});return out};
+const fill=(fg,p)=>{const g=G.find(x=>x.n===p.n);const a=fg.querySelector('a');a.href='#g'+p.n;a.dataset.hero=p.n;a.setAttribute('aria-label',g.short+' ดูรายละเอียดกลุ่ม');
+ const im=fg.querySelector('img');im.src=p.src;im.alt=p.alt;im.style.objectPosition=p.op;fg.querySelector('figcaption').textContent=g.short+' · '+g.prov};
+const pre=p=>{if(p){const im=new Image();im.src=p.src}};
+const step=k=>{const L=lists[k];if(!L||L.length<2)return;pos[k]=(pos[k]+1)%L.length;const fg=hero.children[k];
+ if(calm){fill(fg,L[pos[k]]);return}fg.classList.add('out');setTimeout(()=>{fill(fg,L[pos[k]]);fg.classList.remove('out');pre(L[(pos[k]+1)%L.length])},400)};
+const show=(k,anim=true)=>{page=(k+PAGES)%PAGES;const th=THEMES[(base+page)%PAGES];lists=th.s.map(mix);pos=[0,0,0];
+ const put=()=>{hero.innerHTML=lists.map(()=>'<figure><a href="#"><img src="" alt=""><figcaption></figcaption></a></figure>').join('');
+  [...hero.children].forEach((fg,i)=>fill(fg,lists[i][0]));hero.classList.remove('fade');lists.forEach(L=>pre(L[1]))};
+ if(anim&&!calm){hero.classList.add('fade');setTimeout(put,350)}else put();
+ document.getElementById('hTh').textContent=th.t;document.getElementById('hPg').textContent=page+1;
+ nav.querySelectorAll('.hdots button').forEach((b,i)=>b.setAttribute('aria-current',i===page));
+ THEMES[(base+page+1)%PAGES].s.forEach(ns=>pre(shots(ns[0])[0]))};
+const restart=()=>{clearInterval(setT);picT.forEach(clearTimeout);picT.forEach(clearInterval);picT=[];if(calm)return;
+ setT=setInterval(()=>{if(!hold&&!document.hidden)go(page+1)},420000);
+ [0,1,2].forEach(k=>picT.push(setTimeout(()=>picT.push(setInterval(()=>{if(!hold&&!document.hidden)step(k)},6000)),1500+k*2000)))};
+const go=k=>{show(k);restart()};
+nav.innerHTML=`<span class="hl"><span class="hpre">แนะนำประจำสัปดาห์: </span><b id="hTh"></b> <span id="hPg">1</span>/${PAGES}</span><button type="button" id="hPrev" aria-label="หมวดก่อนหน้า">‹</button><span class="hdots">${THEMES.map((_,i)=>`<button type="button" aria-label="หมวดที่ ${i+1}"><i></i></button>`).join('')}</span><button type="button" id="hNext" aria-label="หมวดถัดไป">›</button>`;
 document.getElementById('hPrev').onclick=()=>go(page-1);document.getElementById('hNext').onclick=()=>go(page+1);
 nav.querySelectorAll('.hdots button').forEach((b,i)=>b.onclick=()=>go(i));
 for(const el of [hero,nav]){el.addEventListener('mouseenter',()=>hold=true);el.addEventListener('mouseleave',()=>hold=false);el.addEventListener('focusin',()=>hold=true);el.addEventListener('focusout',()=>hold=false)}
