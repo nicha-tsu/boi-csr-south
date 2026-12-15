@@ -199,6 +199,7 @@ nav a:hover{color:var(--blue);background:var(--soft)}
 #map text{font-family:Prompt,system-ui,sans-serif}
 #map .pl{font-size:calc(var(--k,1)*21px);fill:light-dark(#6b7b8b,#8ea4ba)}
 #map .pl.on{font-size:calc(var(--k,1)*27px);font-weight:600;fill:light-dark(#0a3a63,#e4edf6)}
+.pl{paint-order:stroke;stroke:light-dark(#e3edf7,#0b2238);stroke-width:calc(var(--k,1)*12px);stroke-linejoin:round}
 #map .sea-l{font-size:calc(var(--k,1)*23px);font-style:italic;fill:light-dark(#4f7ea8,#6f9ac4)}
 #map .tick{font-size:calc(var(--k,1)*16px);fill:light-dark(#6b8bab,#6f8fb0)}
 #map .pin{cursor:pointer}
@@ -553,9 +554,9 @@ sb.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)retur
 function overview(){selN=0;drawPins();
 const L=G.filter(g=>!sdgF||IM[g.n].sdg.some(s=>s[0]===sdgF));
 const r0=L.reduce((s,g)=>s+IM[g.n].rev0,0),r1=L.reduce((s,g)=>s+IM[g.n].rev1,0);
-ip.innerHTML=`<div class="ip-h"><span class="note">${sdgF?`SDG ${sdgF} · ${esc(SD[sdgF][1])}`:'ภาพรวมทุกโครงการ'}</span><h3>${sdgF?`${L.length} โครงการที่สอดคล้องกับ SDG ${sdgF}`:'ผลกระทบรวม 15 โครงการ'}</h3></div>
+ip.innerHTML=`<div class="ip-h"><span class="note">${sdgF?`SDG ${sdgF} · ${esc(SD[sdgF][1])}`:'ภาพรวมทุกโครงการ'}</span><h3>${sdgF?`${L.length} โครงการที่สอดคล้องกับ SDG ${sdgF}`:`ผลกระทบรวม ${G.length} โครงการ`}</h3></div>
 <div class="ip-b"><div><h4>รายได้วิสาหกิจรวม (ล้านบาท/ปี)</h4><div class="rev"><div class="rv"><span>ก่อน</span><div class="t"><div class="f" style="width:${r0/r1*100}%"></div></div><span class="v">${mb(r0)}</span></div><div class="rv"><span>หลัง</span><div class="t"><div class="f o" style="width:100%"></div></div><span class="v">${mb(r1)}</span></div></div><p class="prov2">เพิ่มขึ้น ${(r1/r0).toFixed(1)} เท่า · ค่าประมาณการตามเป้าหมายในข้อเสนอ</p></div>
-<div><h4>เป้าหมาย SDGs ที่โครงการสอดคล้อง</h4><div class="bars">${allSdg.map(n=>[n,sdgCount(n)]).sort((a,b)=>b[1]-a[1]).map(([n,c])=>`<div class="bar"><span>SDG ${n} ${esc(SD[n][1])}</span><div class="t"><div class="f" style="width:${c/15*100}%;background:${SD[n][0]}"></div></div><span class="v">${c} กลุ่ม</span></div>`).join('')}</div></div>
+<div><h4>เป้าหมาย SDGs ที่โครงการสอดคล้อง</h4><div class="bars">${allSdg.map(n=>[n,sdgCount(n)]).sort((a,b)=>b[1]-a[1]).map(([n,c])=>`<div class="bar"><span>SDG ${n} ${esc(SD[n][1])}</span><div class="t"><div class="f" style="width:${c/G.length*100}%;background:${SD[n][0]}"></div></div><span class="v">${c} กลุ่ม</span></div>`).join('')}</div></div>
 <div><h4>เลือกโครงการ</h4><div class="olist">${L.map(g=>`<button data-n="${g.n}"><span class="num">${g.n}</span>${esc(g.short)}</button>`).join('')}</div></div></div>`}
 ip.addEventListener('click',e=>{const b=e.target.closest('[data-n],[data-act]');if(!b)return;if(b.dataset.act==='back')return overview();if(b.dataset.act==='detail')return openG(selN);if(b.dataset.act==='prev'||b.dataset.act==='next'){const i=G.findIndex(g=>g.n===selN);const j=(i+(b.dataset.act==='next'?1:-1)+G.length)%G.length;return selectG(G[j].n)}selectG(+b.dataset.n)});
 function selectG(n){const g=G.find(x=>x.n===n),d=IM[n];if(!g)return;selN=n;drawPins();
