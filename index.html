@@ -45,15 +45,24 @@ header .wrap{display:flex;align-items:center;gap:24px;min-height:68px}
 .partners{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:28px}.partners span{font-size:13px;color:#c9ddf0;width:100%}.plogo{background:#fff;border-radius:8px;height:64px;padding:6px 12px;display:flex;align-items:center}.plogo img{height:52px;width:auto;display:block}.plogo.sq{padding:0;overflow:hidden}.plogo.sq img{height:64px}
 .brand b{display:block;font-weight:600;font-size:16px;line-height:1.2}
 .brand small{display:block;font-size:12px;color:var(--mute);line-height:1.3}
-nav{display:flex;gap:2px;margin-left:auto;overflow-x:auto}
+nav{display:flex;gap:2px;margin-left:auto;align-items:center}
+.dd{position:relative}
+.dd>a{display:inline-flex;align-items:center;gap:6px}
+.dd>a svg{transition:transform .15s}
+.ddm{display:none;position:absolute;top:100%;left:0;z-index:60;min-width:230px;padding:6px;margin-top:4px;background:var(--card);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px #0a3a6326;flex-direction:column}
+.dd::after{content:"";position:absolute;left:0;right:0;top:100%;height:8px}
+.dd:hover .ddm,.dd:focus-within .ddm{display:flex}
+.dd:hover>a svg,.dd:focus-within>a svg{transform:rotate(180deg)}
+.ddm a{display:block}
 nav a{color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:6px;white-space:nowrap;font-size:15px;font-weight:400}
 nav a:hover{color:var(--blue);background:var(--soft)}
 @media(max-width:980px){nav{display:none}}
 </style>
 <header><div class="wrap">
 <a class="brand" href="#top"><span class="hlogo"><img src="logos/tsu.webp" alt="คณะวิทยาศาสตร์และนวัตกรรมดิจิทัล มหาวิทยาลัยทักษิณ" width="132" height="44"></span><span class="sep"></span><span><b>BOI-CSR พื้นที่ภาคใต้</b><small>หน่วยประสานงาน มหาวิทยาลัยทักษิณ</small></span></a>
-<nav aria-label="เมนูหลัก"><a href="#impact">แผนที่ผลกระทบ</a><a href="#base">ผลลัพธ์ฐานราก</a><a href="#mech">กลไกการบ่มเพาะ</a><a href="#groups">วิสาหกิจชุมชน</a><a href="#dash">ข้อมูลสรุป</a><a href="#match">ความร่วมมือ</a><a href="#ask">แชตบอต</a></nav>
+<nav aria-label="เมนูหลัก"><div class="dd"><a href="#mech" aria-haspopup="true">กลไกการบ่มเพาะ<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div class="ddm"><a href="#mech">กลไกและเส้นทางการบ่มเพาะ</a><a href="#impact">แผนที่ผลกระทบ</a><a href="#base">ผลลัพธ์ฐานราก</a></div></div><a href="#groups">วิสาหกิจชุมชน</a><a href="#dash">ข้อมูลสรุป</a><a href="#match">ความร่วมมือ</a><a href="#ask">แชตบอต</a></nav>
 </div></header>
+<script>document.querySelectorAll('.ddm a').forEach(a=>a.addEventListener('click',()=>a.blur()))</script>
 
 <style>
 .hero{background:var(--navy);color:#fff;border:0;padding:48px 0 56px}
