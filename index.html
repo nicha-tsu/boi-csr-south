@@ -657,7 +657,7 @@ const show=(k,anim=true)=>{page=(k+PAGES)%PAGES;const th=THEMES[(base+page)%PAGE
  THEMES[(base+page+1)%PAGES].s.forEach(ns=>pre(shots(ns[0])[0]))};
 const restart=()=>{clearInterval(setT);picT.forEach(clearTimeout);picT.forEach(clearInterval);picT=[];if(calm)return;
  setT=setInterval(()=>{if(!hold&&!document.hidden)go(page+1)},420000);
- [0,1,2].forEach(k=>picT.push(setTimeout(()=>picT.push(setInterval(()=>{if(!hold&&!document.hidden)step(k)},6000)),1500+k*2000)))};
+ [0,1,2].forEach(k=>picT.push(setTimeout(()=>picT.push(setInterval(()=>{if(!hold&&!document.hidden)step(k)},60000)),60000+k*20000)))};
 const go=k=>{show(k);restart()};
 nav.innerHTML=`<span class="hl"><span class="hpre">แนะนำประจำสัปดาห์: </span><b id="hTh"></b> <span id="hPg">1</span>/${PAGES}</span><button type="button" id="hPrev" aria-label="หมวดก่อนหน้า">‹</button><span class="hdots">${THEMES.map((_,i)=>`<button type="button" aria-label="หมวดที่ ${i+1}"><i></i></button>`).join('')}</span><button type="button" id="hNext" aria-label="หมวดถัดไป">›</button>`;
 document.getElementById('hPrev').onclick=()=>go(page-1);document.getElementById('hNext').onclick=()=>go(page+1);
