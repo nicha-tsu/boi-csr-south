@@ -100,37 +100,6 @@ nav a:hover{color:var(--blue);background:var(--soft)}
 <div class="collage" aria-label="ภาพไฮไลต์โครงการ เห็ดแครงคีรีรักษ์"><figure><img src="photos/g01-3.webp" alt="สมาชิกกลุ่มกับเห็ดแครงอบแห้งคุณภาพส่งออก"><figcaption>เห็ดแครงคีรีรักษ์ · สุราษฎร์ธานี</figcaption></figure><figure><img src="photos/g01-4.webp" alt="โรงอบแห้งพลังงานแสงอาทิตย์ (Solar Green House)"><figcaption>โรงอบแห้งพลังงานแสงอาทิตย์</figcaption></figure><figure><img src="photos/g01-11.webp" alt="เห็ดแครงทรงเครื่องทอดกรอบ แบรนด์บุญทิพย์"><figcaption>ผลิตภัณฑ์แบรนด์บุญทิพย์</figcaption></figure></div>
 </div></section>
 
-<style>
-#highlight{background:var(--soft)}
-.hl{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:center}
-.hl .chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 24px}
-.hl .chips span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px;color:var(--ink)}
-.hlg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:170px;gap:10px}
-.hlg button{all:unset;cursor:pointer;position:relative;border-radius:10px;overflow:hidden;background:#13507f}
-.hlg button:focus-visible{outline:3px solid var(--or);outline-offset:2px}
-.hlg button:first-child{grid-column:1/3;grid-row:1/3}
-.hlg img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
-.hlg button:hover img{transform:scale(1.04)}
-.hlg span{position:absolute;left:8px;right:8px;bottom:8px;background:#0a3a63d9;color:#fff;font-size:12px;padding:3px 9px;border-radius:6px;line-height:1.4}
-@media(max-width:900px){.hl{grid-template-columns:minmax(0,1fr)}.hlg{grid-auto-rows:120px}}
-</style>
-<section id="highlight"><div class="wrap hl">
-<div>
-<p class="kicker">ไฮไลต์โครงการ</p>
-<h2>เห็ดแครงคีรีรักษ์ จากโรงเรือนสู่ผลิตภัณฑ์ส่งออก</h2>
-<p class="lead">วิสาหกิจชุมชนคีรีรักษ์เกษตรยั่งยืน อ.คีรีรัฐนิคม จ.สุราษฎร์ธานี ผลิตเห็ดแครงสด เห็ดแครงแห้ง และเห็ดแครงทรงเครื่องทอดกรอบภายใต้แบรนด์ "บุญทิพย์" สมาชิก 22 ราย ส่วนใหญ่เป็นสตรี และส่งออกเห็ดแครงแห้งไปสหรัฐอเมริกาแล้ว</p>
-<div class="chips"><span>OTOP</span><span>อย.</span><span>Q-mark</span><span>Organic Thailand</span><span>ส่งออกสหรัฐอเมริกา</span></div>
-<button class="btn" type="button" id="hlOpen">ดูรายละเอียดโครงการ</button>
-</div>
-<div class="hlg" aria-label="ภาพกิจกรรมกลุ่มเห็ดแครงคีรีรักษ์">
-<button type="button" data-hl><img src="photos/g01-6.webp" alt="ภายในโรงอบแห้ง ชั้นวางตะแกรงอบเห็ดแครง" loading="lazy"><span>โรงอบแห้งพลังงานแสงอาทิตย์</span></button>
-<button type="button" data-hl><img src="photos/g01-8.webp" alt="เห็ดแครงระหว่างการอบแห้งบนตะแกรง" loading="lazy"><span>อบแห้งบนตะแกรง</span></button>
-<button type="button" data-hl><img src="photos/g01-10.webp" alt="สมาชิกกลุ่มแปรรูปผลิตภัณฑ์ทอดกรอบในห้องผลิต" loading="lazy"><span>แปรรูปในห้องผลิต</span></button>
-<button type="button" data-hl><img src="photos/g01-12.webp" alt="เห็ดแครงแห้ง 100% แบรนด์บุญทิพย์" loading="lazy"><span>เห็ดแครงแห้ง 100%</span></button>
-<button type="button" data-hl><img src="photos/g01-11.webp" alt="เห็ดแครงทรงเครื่องทอดกรอบ แบรนด์บุญทิพย์" loading="lazy"><span>ทรงเครื่องทอดกรอบ</span></button>
-<button type="button" data-hl><img src="photos/g01-9.webp" alt="การตากเห็ดแครงแบบเดิมในโรงตากชั่วคราวใต้สวนยาง" loading="lazy"><span>การตากแบบเดิม</span></button>
-</div>
-</div></section>
 
 
 
@@ -599,7 +568,6 @@ listEl.innerHTML=state.view==='card'?`<div class="grid">${L.map(g=>`<button clas
 :`<div class="tablewrap scroll"><table class="stack"><thead><tr><th>ลำดับ</th><th>วิสาหกิจชุมชน</th><th>ที่ตั้ง</th><th>ผลิตภัณฑ์หลัก</th><th class="r">วงเงิน (บาท)</th><th class="r">เครื่องจักร (รายการ)</th><th>สถานะ</th></tr></thead><tbody>${L.map(g=>`<tr data-n="${g.n}"><td>${g.n}</td><td><b>${esc(g.short)}</b></td><td>อ.${esc(g.amp)} จ.${esc(g.prov)}</td><td>${esc(g.product)}</td><td class="r">${fmt(g.budget)}</td><td class="r">${g.machines.length}</td><td>${tag(g)}</td></tr>`).join('')}</tbody></table></div>`;
 document.getElementById('empty').style.display=L.length?'none':'block'}
 listEl.addEventListener('click',e=>{const c=e.target.closest('[data-n]');if(c)openG(+c.dataset.n)});
-document.getElementById('hlOpen').addEventListener('click',()=>openG(1));document.querySelectorAll('[data-hl]').forEach(b=>b.addEventListener('click',()=>openG(1)));
 render();
 
 // ---------- dialog ----------
