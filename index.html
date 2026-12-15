@@ -8,7 +8,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="BOI-CSR พื้นที่ภาคใต้ · วิสาหกิจชุมชน 16 กลุ่ม">
 <meta property="og:description" content="หน่วยประสานงาน BOI-CSR พื้นที่ภาคใต้ มหาวิทยาลัยทักษิณ ร่วมกับมูลนิธินวัตกรรมทางสังคม">
-<meta property="og:image" content="https://nicha-tsu.github.io/boi-csr-south/photos/g09-1.webp">
+<meta property="og:url" content="https://nicha-tsu.github.io/boi-csr-south/"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="th_TH"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://nicha-tsu.github.io/boi-csr-south/"><meta property="og:image" content="https://nicha-tsu.github.io/boi-csr-south/og/site.jpg">
 <meta name="theme-color" content="#0a3a63">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -27,6 +27,18 @@ button,input,select,textarea{font:inherit;font-size:16px}button{cursor:pointer}
 :focus-visible{outline:3px solid var(--or);outline-offset:2px}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:8px;border:0;background:var(--or);color:#fff;font-weight:500;text-decoration:none}
 .btn:hover{background:#e07812}.btn.line{background:transparent;color:inherit;border:1px solid currentColor}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:6px}
+.share .sl{font-size:14px;color:inherit;opacity:.85;margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;font:inherit;font-size:14px;text-decoration:none;cursor:pointer}
+.share a:hover,.share button:hover{background:#ffffff1f}
+.share .fb{background:#1877F2;border-color:#1877F2;color:#fff}
+.share .ln{background:#06C755;border-color:#06C755;color:#fff}
+.share .fb:hover,.share .ln:hover{filter:brightness(1.08);background-color:inherit}
+.share .fb:hover{background:#1877F2}.share .ln:hover{background:#06C755}
+footer .share{grid-column:1/-1;margin:0}
+.db .share{color:var(--ink)}
+.db .share button:hover{background:var(--soft)}
+
 .kicker{font-size:14px;font-weight:500;color:var(--or2);margin:0 0 8px}
 .lead{color:var(--mute);max-width:72ch;margin:0}
 .note{font-size:13px;color:var(--mute)}
@@ -449,6 +461,7 @@ footer .copy{color:#c9ddf0}
 <div><b>หน่วยประสานงาน BOI-CSR พื้นที่ภาคใต้</b><p><span lang="en">TSU Social Enterprise Incubation Center</span><br>ศูนย์บ่มเพาะผู้ประกอบการทางสังคมเพื่อการสร้างเสริมสุขภาวะ<br>คณะวิทยาศาสตร์และนวัตกรรมดิจิทัล มหาวิทยาลัยทักษิณ (วิทยาเขตพัทลุง ต.บ้านพร้าว อ.ป่าพะยอม จ.พัทลุง)</p><p>โทรศัพท์ <a href="tel:+6674609600,2519">074-609600 ต่อ 2519</a><br>อีเมล <a href="mailto:boicsr.tsu@gmail.com">boicsr.tsu@gmail.com</a></p></div>
 <div><b>ภาคีความร่วมมือ</b><div class="flogos"><div class="plogo"><img src="logos/tsu.webp" alt="คณะวิทยาศาสตร์และนวัตกรรมดิจิทัล มหาวิทยาลัยทักษิณ" width="117" height="40"></div><div class="plogo"><img src="logos/smedi.webp" alt="สถาบันพัฒนาธุรกิจชุมชน (SMEDI)" width="76" height="40"></div><div class="plogo sq"><img src="logos/sif.webp" alt="มูลนิธินวัตกรรมทางสังคม" width="52" height="52"></div></div><p style="margin-top:8px">สถาบันพัฒนาธุรกิจชุมชน (SMEDI) · มูลนิธินวัตกรรมทางสังคม</p></div>
 <div><b>แหล่งข้อมูล</b><p>สรุปงบประมาณโครงการ ณ 16 ก.ค. 2569<br>ข้อเสนอโครงการฉบับสมบูรณ์ 6 กลุ่ม (19 พ.ย. 2569)<br>ข้อเสนอโครงการของวิสาหกิจชุมชน</p></div>
+<div class="share" id="fShare"></div>
 <p class="bottom"><span class="copy">© 2569 TSU Social Enterprise Incubation Center, Thaksin University · สงวนลิขสิทธิ์</span><span>ฉบับเดือนธันวาคม 2569 · ตัวเลขผลกระทบเป็นค่าประมาณการตามข้อเสนอโครงการ</span></p>
 </div></footer>
 
@@ -466,6 +479,8 @@ const fmt=n=>n.toLocaleString('th-TH');
 const mb=n=>(n/1e6).toLocaleString('th-TH',{minimumFractionDigits:2,maximumFractionDigits:2});
 const OK='ผ่านการกลั่นกรองเบื้องต้น';
 const isOk=g=>g.status===OK;
+const SITE='https://nicha-tsu.github.io/boi-csr-south/';
+const shareBar=(url,title,label)=>{const u=encodeURIComponent(url);return `<span class="sl">${label}</span><a class="fb" href="https://www.facebook.com/sharer/sharer.php?u=${u}" target="_blank" rel="noopener" aria-label="แชร์ไปยัง Facebook">Facebook</a><a class="ln" href="https://social-plugins.line.me/lineit/share?url=${u}" target="_blank" rel="noopener" aria-label="แชร์ไปยัง LINE">LINE</a><button type="button" data-copy="${url}">คัดลอกลิงก์</button>${navigator.share?`<button type="button" data-native="${url}" data-t="${esc(title)}">แชร์ช่องทางอื่น</button>`:''}`};
 const total=G.reduce((s,g)=>s+g.budget,0);
 const provs=[...new Set(G.map(g=>g.prov))];
 const nMach=G.reduce((s,g)=>s+g.machines.length,0);
@@ -581,11 +596,17 @@ ${g.hi?`<div><h4>จุดเด่นของโครงการ</h4><p>${es
 <div><h4>บริบทพื้นที่</h4><p>${esc(g.ctx)}</p></div>
 ${g.mem||g.ben?`<div class="two"><div><h4>สมาชิก</h4><p>${esc(g.mem||'ไม่ระบุ')}</p></div><div><h4>ผู้ได้รับประโยชน์</h4><p>${esc(g.ben||'ไม่ระบุ')}</p></div></div>`:''}
 <div><h4>เครื่องจักรและอุปกรณ์ที่ขอรับการสนับสนุน</h4><ol class="mlist">${g.machines.map(m=>`<li>${esc(m)}</li>`).join('')}</ol></div>
-<div><a class="btn" href="#match" id="dM">แสดงความสนใจสนับสนุนกลุ่มนี้</a></div>`;
+<div><a class="btn" href="#match" id="dM">แสดงความสนใจสนับสนุนกลุ่มนี้</a></div><div class="share" id="dShare"></div>`;
+document.getElementById('dShare').innerHTML=shareBar(SITE+'g/'+String(g.n).padStart(2,'0')+'.html',g.name,'แชร์ข้อมูลกลุ่มนี้');history.replaceState(null,'','#g'+g.n);
 const gal=document.getElementById('gal');if(gal&&g.photos.length>1){const go=d=>gal.scrollBy({left:d*gal.clientWidth,behavior:'smooth'});document.getElementById('gp').addEventListener('click',()=>go(-1));document.getElementById('gn').addEventListener('click',()=>go(1));gal.tabIndex=0;gal.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1)})}
 document.getElementById('dM').addEventListener('click',()=>{pickGroup(g.n);dlg.close()});
 dlg.showModal()}
 document.getElementById('dX').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('close',()=>{if(/^#g\d+$/.test(location.hash))history.replaceState(null,'',location.pathname+location.search)});
+{const m=location.hash.match(/^#g(\d+)$/);if(m)setTimeout(()=>openG(+m[1]),300)}
+document.getElementById('fShare').innerHTML=shareBar(SITE,'หน่วยประสานงาน BOI-CSR พื้นที่ภาคใต้ วิสาหกิจชุมชน '+G.length+' กลุ่ม','แชร์เว็บไซต์นี้');
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='คัดลอกแล้ว'}catch{prompt('คัดลอกลิงก์นี้',b.dataset.copy)}setTimeout(()=>b.textContent='คัดลอกลิงก์',1800)});
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-native]');if(!b)return;try{await navigator.share({title:b.dataset.t,url:b.dataset.native})}catch{}});
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 
 // ---------- dashboard ----------
