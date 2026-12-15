@@ -647,7 +647,7 @@ const show=(k,anim=true)=>{page=(k+PAGES)%PAGES;const put=()=>{hero.innerHTML=tr
  trio((page+1)%PAGES).forEach(([,src])=>{const im=new Image();im.src=src})};
 nav.innerHTML=`<span class="hl">แนะนำประจำสัปดาห์ <b id="hPg">1</b>/${PAGES}</span><button type="button" id="hPrev" aria-label="ชุดภาพก่อนหน้า">‹</button><span class="hdots">${Array.from({length:PAGES},(_,i)=>`<button type="button" aria-label="ชุดภาพที่ ${i+1}"><i></i></button>`).join('')}</span><button type="button" id="hNext" aria-label="ชุดภาพถัดไป">›</button>`;
 const go=k=>{show(k);document.getElementById('hPg').textContent=page+1;restart()};
-const restart=()=>{clearInterval(timer);if(!calm)timer=setInterval(()=>{if(!hold&&!document.hidden)go(page+1)},7000)};
+const restart=()=>{clearInterval(timer);if(!calm)timer=setInterval(()=>{if(!hold&&!document.hidden)go(page+1)},420000)};
 document.getElementById('hPrev').onclick=()=>go(page-1);document.getElementById('hNext').onclick=()=>go(page+1);
 nav.querySelectorAll('.hdots button').forEach((b,i)=>b.onclick=()=>go(i));
 for(const el of [hero,nav]){el.addEventListener('mouseenter',()=>hold=true);el.addEventListener('mouseleave',()=>hold=false);el.addEventListener('focusin',()=>hold=true);el.addEventListener('focusout',()=>hold=false)}
